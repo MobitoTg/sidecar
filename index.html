@@ -115,6 +115,9 @@ section.major{padding:clamp(64px,8vw,104px) 0 0}
 .chip.done::before{background:var(--ink-3)}
 
 /* summary card */
+.shot{margin:0 0 40px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule-strong);border-radius:12px}
+.shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--ink-3);max-width:52em}
 .summary{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--accent)}
 .summary-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 28px;border-bottom:1px solid var(--rule)}
 .summary dl{margin:0;padding:4px 28px}
@@ -292,7 +295,7 @@ footer.site p{max-width:52em}
       <p class="label accent">Product case study · AI chief of staff · built on Claude Code</p>
       <h1 id="h1">Sidecar</h1>
       <p class="lede">I'm a product manager. Sidecar is my personal AI chief of staff: one assistant that follows me across every machine I own and my phone, backed by a team of specialist AI agents. I run it the way I'd run a product team. I set the problem and the scope, make the calls, hold the quality bar and decide what ships. The agents do the building.</p>
-      <p class="lede-2">Its biggest project so far is Fleet Messenger, a private messenger between my computers, my phone and my assistant. The case study below covers what I decided, what broke and what shipped.</p>
+      <p class="lede-2">Its biggest project is Fleet Messenger, a private messenger between my computers, my phone and Lady, my AI chief of staff. The case study below covers what I decided, what broke and what shipped.</p>
       <div class="cta">
         <a class="btn" href="#fleet-messenger">Read the Fleet Messenger case study <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="https://mbitopm.com">mbitopm.com</a>
@@ -323,22 +326,26 @@ footer.site p{max-width:52em}
   <div class="sec-head">
     <p class="label accent">Case study</p>
     <h2 id="fm-h">Fleet Messenger</h2>
-    <p class="sub">A private messenger for my machines, my phone and my assistant. Planned in stages, tested against written acceptance criteria and shipped one release at a time.</p>
+    <p class="sub">A private messenger for my machines, my iPhone and Lady, my AI chief of staff. Every release is specced, tested against written acceptance criteria and shipped behind a QA gate.</p>
   </div>
 
+  <figure class="shot">
+    <picture>
+      <source media="(min-width: 640px)" srcset="media/fleet-desktop.webp" width="1600" height="1000">
+      <img src="media/fleet-desktop-sm.webp" width="800" height="873" fetchpriority="high"
+        alt="Fleet Messenger on a Linux desktop: a side panel with Messages, Lady, Snippets, Files and Settings and the list of machines, beside a thread where Lady, the AI chief of staff, reports that the team finished a job and QA passed">
+    </picture>
+    <figcaption>The desktop app. The side panel holds every section and every machine. Here Lady, my AI chief of staff, reports back on a job her specialist agents finished. Staged screen with invented content.</figcaption>
+  </figure>
+
   <article class="summary" aria-label="Fleet Messenger at a glance">
-    <div class="summary-head"><span class="label">At a glance</span><span class="label">Nov 2026 · desktop + iPhone</span></div>
+    <div class="summary-head"><span class="label">At a glance</span><span class="label">Linux desktops + iPhone</span></div>
     <dl>
       <div class="row"><dt>Problem</dt><dd>I work across several Linux machines and an iPhone. Nothing let me pass a message, a command, a file or a question to my assistant between them without borrowing someone else's app.</dd></div>
       <div class="row"><dt>My role</dt><dd>I owned it end to end. I set the ask and the constraints, chose the architecture from written options, cut the scope into stages, approved every default in the specs, made the call on each failure, approved each release, and ran the final acceptance test myself on my phone.</dd></div>
-      <div class="row"><dt>What shipped</dt><dd>A self-hosted messenger that runs as an iPhone home-screen app and a desktop app. It handles messages, copy-ready code snippets and files up to 2&nbsp;GB, wakes my home PC from the phone, and lets me chat with my assistant. That last part went live about 27 hours after I approved the design.</dd></div>
-      <div class="row"><dt>Team</dt><dd>An AI team I direct. My chief of staff coordinates. An architect designed it, an engineer built it, a UX and QA specialist mapped every screen and tested against that map, design agents did the interface, and a copywriter handled the words.</dd></div>
+      <div class="row"><dt>What it does</dt><dd>A self-hosted messenger that runs as an iPhone home-screen app and a desktop app. It moves messages, copy-ready code snippets and files up to 2&nbsp;GB, sends push notifications to the iPhone even when the app is closed, and wakes my home PC from the phone. In the Lady tab I hand work to Lady, my AI chief of staff, by text or by voice, and she reads her reply aloud. A live usage meter shows how much AI budget is left. Adding a machine takes a single install.</dd></div>
+      <div class="row"><dt>Team</dt><dd>An AI team I direct. Lady, my AI chief of staff, coordinates. An architect designed it, an engineer built it, a UX and QA specialist mapped every screen and tested against that map, design agents did the interface, and a copywriter handled the words.</dd></div>
     </dl>
-    <ul class="status" aria-label="Status">
-      <li><span class="chip live">Live</span><span class="items">Messages, snippets and files on desktop and iPhone · desktop notifications and clipboard hotkeys · wake from the phone · menu bar button · chat with my assistant (on one machine so far)</span></li>
-      <li><span class="chip prog">In progress</span><span class="items">Encrypted iPhone notifications</span></li>
-      <li><span class="chip next">Next</span><span class="items">Backup, restore and cleanup</span></li>
-    </ul>
   </article>
 
   <div class="block" style="margin-top:56px">
@@ -366,17 +373,17 @@ footer.site p{max-width:52em}
   <div class="block">
     <h3>How I ran it</h3>
     <div class="body">
-      <p class="prose" style="margin-bottom:22px">I planned it as a staged roadmap, with written acceptance tests for each stage before anyone built it. Every release got a saved rollback point. There are 7 so far.</p>
+      <p class="prose" style="margin-bottom:22px">I planned it as a staged roadmap, with written acceptance tests for each stage before anyone built it. Every release got a saved rollback point. </p>
       <ul class="roadmap" aria-label="Roadmap">
         <li><span class="chip done">Done</span><span><b>Spikes first.</b> <span class="d">Short experiments on the riskiest assumptions, before any building.</span></span><span class="h">Planned: 1 to 1.5 h</span></li>
         <li><span class="chip live">Live</span><span><b>Core messenger.</b> <span class="d">Messages, snippets and files on desktop and iPhone.</span></span><span class="h">Planned: 5 to 7 h</span></li>
         <li><span class="chip live">Live</span><span><b>Desktop integration and wake from the phone.</b> <span class="d">Notifications, clipboard hotkeys, an offline outbox, and waking the home PC remotely.</span></span><span class="h"></span></li>
         <li><span class="chip live">Live</span><span><b>Menu bar button.</b> <span class="d">Unread count, plus one click to open or wake. I added this stage mid-project.</span></span><span class="h"></span></li>
-        <li><span class="chip live">Live</span><span><b>Chat with my assistant from any device.</b></span><span class="h">Planned: 3 to 4 h</span></li>
-        <li><span class="chip prog">In progress</span><span><b>Encrypted iPhone notifications.</b></span><span class="h">Planned: 2 to 3 h</span></li>
-        <li><span class="chip next">Next</span><span><b>Hardening.</b> <span class="d">Backup, restore and cleanup.</span></span><span class="h"></span></li>
+        <li><span class="chip live">Live</span><span><b>Chat with Lady, my AI chief of staff, from any device.</b></span><span class="h">Planned: 3 to 4 h</span></li>
+        <li><span class="chip live">Live</span><span><b>Encrypted iPhone notifications.</b></span><span class="h">Planned: 2 to 3 h</span></li>
+        <li><span class="chip live">Live</span><span><b>Usage meter.</b> <span class="d">Two bars for the AI budget, with a push at 80% and again at 95%.</span></span><span class="h"></span></li>
       </ul>
-      <p class="note">The hour figures are the estimates set before each stage. Actual hours weren't logged, which is the first thing I'm changing (see <a href="#whats-next">What's next</a>).</p>
+      <p class="note">The hour figures are the estimates set before each stage. Every piece of work is now sized XS to XL against a usage budget and quoted before it starts.</p>
     </div>
   </div>
 
@@ -467,19 +474,8 @@ footer.site p{max-width:52em}
           <tr><th scope="row">Phone usability</th><td class="tg" data-l="Target"><span>44&nbsp;px touch targets, readable contrast</span></td><td class="rs" data-l="Result"><span><b>Pass</b> on phone layouts. The failing contrast went from 1.12:1 to 7.65:1</span></td></tr>
         </tbody>
       </table>
-      <p class="unmeasured"><b>What I didn't measure:</b> how long my assistant takes to reply from the phone (the test passed, but I didn't time it against the target of under 5 seconds plus thinking time), and actual hours per stage against the estimates. There's also no usage data yet beyond testing.</p>
+      <p class="unmeasured"><b>What I didn't measure:</b> how long my assistant takes to reply from the phone (the test passed, but I didn't time it against the target of under 5 seconds plus thinking time), and actual hours for the early stages against their estimates.</p>
     </div>
-  </div>
-
-  <div class="block" id="whats-next">
-    <h3>What's next</h3>
-    <ul class="body nextlist">
-      <li>Finish encrypted iPhone notifications. QA's 95-state map and all 17 decisions are already done.</li>
-      <li>Hardening: backup, restore and cleanup tools.</li>
-      <li>Turn on the assistant chat for the rest of my machines, one at a time.</li>
-      <li>Log actual hours per stage, so the next roadmap is sized from data instead of estimates.</li>
-      <li>Test accessibility on a real iPhone (VoiceOver and larger text sizes), which automated QA can't cover.</li>
-    </ul>
   </div>
 </section>
 
